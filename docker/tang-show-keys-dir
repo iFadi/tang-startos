@@ -1,0 +1,7 @@
+#!/bin/sh
+# Prints the thumbprint of each signing key in a Tang key directory (what `clevis luks bind`
+# shows for confirmation). Usage: tang-show-keys-dir <dir>
+set -eu
+for f in "$1"/*.jwk; do
+  if jose jwk use -i "$f" -r -u verify >/dev/null 2>&1; then jose jwk thp -i "$f" -a S256; echo; fi
+done

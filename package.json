@@ -1,0 +1,17 @@
+{
+  "name": "tang-startos",
+  "private": true,
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "bash tests/test-image.sh"
+  },
+  "dependencies": {
+    "@start9labs/start-sdk": "4.1.0"
+  },
+  "overrides": {
+    "@start9labs/start-sdk": "$@start9labs/start-sdk"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7"
+  }
+}
