@@ -6,6 +6,12 @@ while it can reach this key server. Steal the disk, or the whole machine, and it
 
 ## Download and install
 
+The easiest way is my registry: on your StartOS server open **System → Registries → Add
+registry** and enter `https://start9.asbih.com`. Tang then appears in the Marketplace, and so do
+later versions. The registry offers my signing key for trust (see below).
+
+To install by hand instead:
+
 Download the `.s9pk` from the [latest release](https://github.com/iFadi/tang-startos/releases/latest)
 and check it against `SHA256SUMS` there. Then sideload it in the StartOS web interface or run
 `start-cli package install --sideload tang_x86_64.s9pk`. It needs StartOS 0.4.1 or later
