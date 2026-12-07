@@ -1,31 +1,24 @@
 export const DEFAULT_LANG = 'en_US'
 
+const dict = {
+  // main.ts
+  'Starting Tang key server': 0,
+  'Key server': 1,
+  'Tang is answering with its advertisement': 2,
+  'Tang is not answering yet': 3,
+  // interfaces.ts
+  'Key Server': 4,
+  'Plain-HTTP endpoint that Clevis clients contact at boot. Restrict who can reach it on your router.': 5,
+  // actions/showThumbprints.ts
+  'Show Key Thumbprints': 6,
+  'Shows the thumbprint of each signing key. Compare it with what clevis shows when you bind a server.': 7,
+  'Signing key thumbprints': 8,
+  'No signing keys found. Start the service once to create them.': 9,
+} as const
+
 /**
- * Every user-facing string, in display order. Append new strings at the end:
- * `setupI18n` keys translations by index.
+ * Plumbing. DO NOT EDIT.
  */
-const keys = [
-  'Starting Tang key server',
-  'Key server',
-  'Tang is answering with its advertisement',
-  'Tang is not answering yet',
-  'Key Server',
-  'Plain-HTTP endpoint that Clevis clients contact at boot. Restrict who can reach it on your router.',
-  'Show Key Thumbprints',
-  'Shows the thumbprint of each signing key. Compare it with what clevis shows when you bind a server.',
-  'Signing key thumbprints',
-  'No signing keys found. Start the service once to create them.',
-] as const
-
-type Key = (typeof keys)[number]
-
-export const defaultDict = Object.fromEntries(
-  keys.map((key, index) => [key, index]),
-) as Record<Key, number>
-
-export const translations = {
-  en_US: Object.fromEntries(keys.map((key, index) => [index, key])) as Record<
-    number,
-    string
-  >,
-}
+export type I18nKey = keyof typeof dict
+export type LangDict = Record<(typeof dict)[I18nKey], string>
+export default dict
