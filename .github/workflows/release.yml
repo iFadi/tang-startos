@@ -1,0 +1,23 @@
+name: Release
+
+on:
+  push:
+    tags:
+      # Upstream Tang versions are a single number, so the tag (v15_4) has no dot.
+      - 'v*_*'
+
+jobs:
+  release:
+    # Runs only in the Start9-Community fork, whose organization holds the registry variables
+    # and the signing secret. This repository keeps no signing key (see AGENTS.md).
+    if: github.repository_owner == 'Start9-Community'
+    uses: Start9Labs/start-technologies/.github/workflows/release.yml@master
+    with:
+      RELEASE_REGISTRY: ${{ vars.RELEASE_REGISTRY }}
+      S3_S9PKS_BASE_URL: ${{ vars.S3_S9PKS_BASE_URL }}
+    secrets:
+      DEV_KEY: ${{ secrets.DEV_KEY }}
+      S3_ACCESS_KEY: ${{ secrets.S3_ACCESS_KEY }}
+      S3_SECRET_KEY: ${{ secrets.S3_SECRET_KEY }}
+    permissions:
+      contents: write

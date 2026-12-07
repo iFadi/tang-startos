@@ -1,20 +1,31 @@
 # Updating the upstream version
 
-Tang and jose come from the Debian 13 (trixie) archive; the base image
-`debian:trixie-slim` is pinned by digest in `Dockerfile`.
+Tang is not pulled as an upstream image. The package builds its own image from a
+digest-pinned Debian base and installs Debian's `tang` and `jose` packages from a dated
+snapshot of the Debian archive. Three pins in `Dockerfile` move together: the base image
+digest, `DEBIAN_SNAPSHOT`, and `TANG_VERSION` / `JOSE_VERSION`.
+
+Upstream Tang versions are a single number (`v15`, `v16`). The package version keeps that
+number as it is, followed by the package revision: Tang 15 is `15:<revision>`. The Debian
+revision after the hyphen (`15-2`) is not part of the package version.
 
 ## Determining the upstream version
 
-- Debian's current `tang`: <https://packages.debian.org/trixie/tang> (or
-  `docker run --rm debian:trixie-slim sh -c 'apt-get update -qq && apt-cache policy tang jose'`).
-- New base image digest: `docker manifest inspect debian:trixie-slim` (use the digest of the
-  manifest list).
+- Tang as packaged in Debian stable, which is what this package ships:
+  <https://packages.debian.org/trixie/tang>, or
+  `docker run --rm debian:trixie-slim sh -c 'apt-get update -qq && apt-cache policy tang jose'`.
+- Upstream's own latest release, for reference: `gh release view -R latchset/tang --json tagName -q .tagName`.
+  The package follows Debian stable, not this number.
+- Current pins: `ARG TANG_VERSION` and `ARG JOSE_VERSION` in `Dockerfile`.
+- New base image digest: `docker manifest inspect debian:trixie-slim` (digest of the manifest
+  list). Current pin: the `FROM` line of `Dockerfile`.
 
 ## Applying the bump
 
-1. Base image: replace the digest in the `FROM` line of `Dockerfile` and in `PROVENANCE.md`.
-2. Tang version: `version` in `startos/versions/current.ts` is the upstream Tang version
-   (`15.0.0`) plus the package revision after the colon. A new Tang release resets it to
-   `<tang-version>:1`; a rebuild of the same Tang raises the revision. Record the Debian package
-   versions in `PROVENANCE.md`.
-3. Rebuild and run `bash tests/test-image.sh`.
+1. Replace the digest in the `FROM` line of `Dockerfile`.
+2. Set `ARG DEBIAN_SNAPSHOT` to a current timestamp from <https://snapshot.debian.org>
+   (format `YYYYMMDDTHHMMSSZ`).
+3. Set `ARG TANG_VERSION` and `ARG JOSE_VERSION` to the versions that snapshot offers. The
+   build fails if they do not match.
+4. If the Tang number changed, the upstream part of `version` in
+   `startos/versions/current.ts` changes with it.
